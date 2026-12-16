@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: geouy-app
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      # Ixtiyoriy: bot username avtomatik aniqlanadi (getMe). Kerak bo'lsa qo'lda qo'shing:
+      # - key: TELEGRAM_BOT_USERNAME
+      #   sync: false
